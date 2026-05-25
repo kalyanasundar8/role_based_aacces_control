@@ -1,0 +1,11 @@
+1. In auth middleware
+   error: Property 'id' does not exist on type 'string | JwtPayload'. Property 'id' does not exist on type 'string'.ts(2339) any
+   findings: The jwt.verify() method return 2 things "string | jwtpayload" I used like this,
+   const decoded = jwt.verify(
+      token,
+      process.env.SECRET as string,
+    ); the typescript returns string don't have "id" so I changed it to
+    const decoded = jwt.verify(
+      token,
+      process.env.SECRET as string,
+    ) as jwt.jwtpayload;
